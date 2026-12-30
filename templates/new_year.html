@@ -1,0 +1,130 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1b1228">
+  <meta name="description" content="A little New Year wish made with a smile, just for pyaari Sakhi.">
+  <title>Happy New Year, Pyaari Sakhi 💗</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/new-year.css' %}">
+</head>
+<body>
+  <section class="music-section" id="music">
+      <div class="section-heading">
+        <p class="eyebrow"> your little soundtrack</p>
+        <h2>Add a song<br><em>and let it play.</em></h2>
+        <p class="section-sub">Choose one or more audio files from your device. Your playlist will keep playing as you scroll through this page.</p>
+      </div>
+      <div class="music-card">
+        <div class="music-note">♫</div>
+        {% if music_tracks %}<p class="music-hint">Music selected by the site admin</p>
+        {% else %}<p class="music-hint">The admin has not added any music yet.</p>{% endif %}
+        <div class="music-now" id="music-now">Tap play to start the soundtrack</div>
+        <audio id="site-audio" preload="metadata"></audio>
+        <script id="admin-music-data" type="application/json">[{% for track in music_tracks %}{"title":"{{ track.title|escapejs }}","url":"{{ track.url|escapejs }}"}{% if not forloop.last %},{% endif %}{% endfor %}]</script>
+        <div class="music-controls">
+          <button type="button" id="music-prev" aria-label="Previous song">⏮</button>
+          <button type="button" id="music-play" class="music-play" aria-label="Play music">▶</button>
+          <button type="button" id="music-next" aria-label="Next song">⏭</button>
+        </div>
+        <ol class="music-playlist" id="music-playlist" aria-live="polite"></ol>
+      </div>
+      <div class="scroll-note">SCROLL A LITTLE <span>↓</span></div>
+    </section>
+    <header class="nav">
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <div class="stars" aria-hidden="true"></div>
+  <a class="brand" href="#top">for Sakhi <span>♡</span></a>
+    <a class="nav-link" href="#memories">little memories ↓</a>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="dot"></span> a little New Year wish</div>
+        <p class="script hello">Pyaari Sakhi ❤️</p>
+        <h1>Here's to a year<br>as lovely as <em>you.</em></h1>
+        <p class="intro">May 2027 bring you soft mornings, happy surprises, big wins, and a hundred little reasons to smile.</p>
+        <a class="cta" href="#wish">Open your little surprise <span>↘</span></a>
+        <p class="tiny">made with a smile, just for you ✨</p>
+      </div>
+      <div class="hero-photo-wrap">
+        <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+        <div class="hero-photo">
+          <img src="{{ photos.1 }}" alt="A favourite photo of Sakhi" fetchpriority="high">
+        </div>
+        <span class="float-tag tag-top">hello, sunshine ☀</span>
+        <span class="float-tag tag-bottom">your year to sparkle ✨</span>
+        <span class="heart-doodle">♡</span>
+      </div>
+      <div class="scroll-note">SCROLL A LITTLE <span>↓</span></div>
+    </section>
+
+    <section class="wish-section" id="wish">
+      <div class="section-heading">
+        <p class="eyebrow">01 · a wish from my heart</p>
+        <h2>Dear Sakhi,<br><em>this year is yours.</em></h2>
+      </div>
+      <div class="wish-card">
+        <div class="wish-mark">✦</div>
+        <p>I hope 2027 surprises you in the sweetest ways. I hope you laugh until your cheeks hurt, find courage for every new dream, and never forget how wonderfully capable you are.</p>
+        <p>Keep being your bright, beautiful, slightly-unpredictable self. The world could use more of your kind of sparkle. 😉</p>
+        <div class="signature">Wishing you the happiest year <span>♡</span></div>
+      </div>
+      <div class="scroll-note">SCROLL A LITTLE <span>↓</span></div>
+    </section>
+
+    <section class="memories-section" id="memories">
+      <div class="section-heading">
+        <p class="eyebrow">02 · a little photo wall</p>
+        <h2>Some moments<br><em>worth smiling at.</em></h2>
+        <p class="section-sub">A few snapshots to make this wish feel a little more personal.</p>
+      </div>
+      <div class="photo-grid">
+        {% for photo in photos %}
+          <figure class="photo-card photo-{{ forloop.counter }}">
+            <img src="{{ photo }}" alt="Sakhi — memory {{ forloop.counter }}" loading="lazy">
+            <figcaption>little sparkle no. {{ forloop.counter|stringformat:"02d" }} ♡</figcaption>
+          </figure>
+        {% endfor %}
+      </div>
+      <div class="scroll-note">SCROLL A LITTLE <span>↓</span></div>
+    </section>
+
+    <section class="video-section">
+      <div class="section-heading">
+        <p class="eyebrow">03 · one little replay</p>
+        <h2>Because some moments<br><em>deserve another look.</em></h2>
+        <p class="section-sub">A favourite little moment, saved here for your New Year smile.</p>
+      </div>
+      <div class="video-shell">
+        <video controls playsinline preload="metadata" poster="{{ photos.0 }}">
+          <source src="{{ video }}" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+        <div class="video-caption">press play, pyaari Sakhi ♡</div>
+      </div>
+      <div class="scroll-note">SCROLL A LITTLE <span>↓</span></div>
+    </section>
+
+    
+
+    <section class="closing-section">
+      <div class="closing-glow"></div>
+      <p class="eyebrow">04 · one last wish</p>
+      <div class="closing-heart">♡</div>
+      <h2>May your 2027 be<br><em>full of beautiful things.</em></h2>
+      <p class="closing-copy">More laughter. More adventures. More reasons to be proud of yourself. And maybe a few more fun conversations with me, if you're up for it. 🙈</p>
+      <p class="big-script">Happy New Year, Sakhi!</p>
+      <p class="closing-small">Keep shining. The year looks good on you. ✨</p>
+      <a class="back-top" href="#top">back to the beginning ↑</a>
+    </section>
+  </main>
+  <footer>created with good wishes & a little bit of courage for my sakhi· 2027</footer>
+  <script src="{% static 'js/new-year.js' %}"></script>
+</body>
+</html>
